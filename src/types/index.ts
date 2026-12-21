@@ -14,6 +14,7 @@ export interface IResponse<T> {
 export type TRole =
   | "super_admin"
   | "admin"
+  | "branch_manager"
   | "customer"
   | "sender"
   | "receiver"

@@ -254,6 +254,18 @@ export function LoginForm() {
               <UserCheck className='w-3 h-3 mr-1 shrink-0' />
               Courier
             </Button>
+            <Button
+              type='button'
+              variant='outline'
+              className='col-span-2 w-full text-[11px] px-2 h-auto py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border-indigo-200 dark:bg-indigo-900/20 dark:text-indigo-300 dark:border-indigo-800'
+              onClick={() => {
+                form.setValue("email", "manager.dhaka@swiftdrop.app");
+                form.setValue("password", "12345@Mn");
+                toast.info("Demo Branch Manager (Dhaka Metro) filled");
+              }}>
+              <UserCheck className='w-3 h-3 mr-1 shrink-0' />
+              Branch Manager (Dhaka)
+            </Button>
           </div>
         </div>
 

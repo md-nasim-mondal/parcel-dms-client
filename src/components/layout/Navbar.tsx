@@ -63,6 +63,7 @@ const dashboardLinks = {
   receiver: { href: "/customer/dashboard", label: "Customer Dashboard" },
   admin: { href: "/admin/dashboard", label: "Admin Dashboard" },
   super_admin: { href: "/admin/dashboard", label: "Admin Dashboard" },
+  branch_manager: { href: "/admin/dashboard", label: "Branch Dashboard" },
   delivery_personnel: {
     href: "/delivery-personnel/dashboard",
     label: "Delivery Dashboard",

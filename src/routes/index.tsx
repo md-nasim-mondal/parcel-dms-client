@@ -37,6 +37,9 @@ const AddressBook = lazy(
 const SuperAdminOversight = lazy(
   () => import("@/pages/admin/dashboard/SuperAdminOversight")
 );
+const ManageBranches = lazy(
+  () => import("@/pages/admin/dashboard/ManageBranches")
+);
 const SenderParcels = lazy(
   () => import("@/pages/sender/dashboard/SenderParcels")
 );
@@ -214,7 +217,7 @@ export const router = createBrowserRouter([
     element: (
       <ProtectedRoute
         children={<DashboardLayout />}
-        requiredRole={["admin", "super_admin"]}
+        requiredRole={["admin", "super_admin", "branch_manager"]}
       />
     ),
     errorElement: <ErrorBoundary />,
@@ -226,7 +229,24 @@ export const router = createBrowserRouter([
       { path: "manage-parcels", element: withDashboardSuspense(ManageParcels) },
       { path: "parcel/details/:id", element: withDashboardSuspense(ViewParcelDetails) },
       { path: "reports", element: withDashboardSuspense(AdminReports) },
-      { path: "settings", element: withDashboardSuspense(AdminSettings) },
+      {
+        path: "branches",
+        element: (
+          <ProtectedRoute
+            children={withDashboardSuspense(ManageBranches)}
+            requiredRole={["admin", "super_admin"]}
+          />
+        ),
+      },
+      {
+        path: "settings",
+        element: (
+          <ProtectedRoute
+            children={withDashboardSuspense(AdminSettings)}
+            requiredRole={["admin", "super_admin"]}
+          />
+        ),
+      },
       {
         path: "oversight",
         element: (

@@ -378,6 +378,28 @@ const columns: ColumnDef<IParcel>[] = [
     enableHiding: true,
     enableSorting: true,
   },
+  // --- Column for Pickup Courier ---
+  {
+    header: "Pickup Courier",
+    accessorKey: "pickupPersonnel",
+    cell: ({ row }) => {
+      const p = (row.original as { pickupPersonnel?: { name?: string; branch?: string } })
+        ?.pickupPersonnel;
+      return p?.name ? (
+        <div className='text-xs'>
+          <span className='font-medium'>{p.name}</span>
+          {p.branch && (
+            <span className='block text-muted-foreground'>[{p.branch}]</span>
+          )}
+        </div>
+      ) : (
+        "-"
+      );
+    },
+    size: 160,
+    enableHiding: true,
+    enableSorting: false,
+  },
   // --- Column for Assigned Delivery Personnel ---
   {
     header: "Delivery Personnel",
@@ -391,7 +413,14 @@ const columns: ColumnDef<IParcel>[] = [
         <>
           {personnelArray.length > 0
             ? personnelArray.map((personnel: any) => (
-                <div key={personnel._id}>{personnel.name}</div>
+                <div key={personnel._id} className='text-xs'>
+                  <span className='font-medium'>{personnel.name}</span>
+                  {personnel.branch && (
+                    <span className='block text-muted-foreground'>
+                      [{personnel.branch}]
+                    </span>
+                  )}
+                </div>
               ))
             : "-"}
         </>

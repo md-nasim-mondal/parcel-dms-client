@@ -11,6 +11,7 @@ import {
   Settings,
   MapPin,
   ShieldCheck,
+  Building2,
   type LucideIcon,
 } from "lucide-react";
 import { Role, isCustomerRole } from "@/types/user.type";
@@ -23,6 +24,7 @@ export const getRoleBasedPathPrefix = (
   if (isCustomerRole(userRole)) return "/customer";
   switch (userRole) {
     case Role.SUPER_ADMIN:
+    case Role.BRANCH_MANAGER:
       return "/admin";
     case Role.DELIVERY_PERSONNEL:
       return "/delivery-personnel";
@@ -52,7 +54,7 @@ export const navLinkGroups: NavLinkGroup[] = [
         title: "Manage All Parcels",
         url: "/manage-parcels",
         icon: Package,
-        roles: [Role.SUPER_ADMIN, Role.ADMIN],
+        roles: [Role.SUPER_ADMIN, Role.ADMIN, Role.BRANCH_MANAGER],
       },
       {
         title: "Send a Parcel",
@@ -98,7 +100,7 @@ export const navLinkGroups: NavLinkGroup[] = [
         title: "Manage Users",
         url: "/manage-users",
         icon: Users,
-        roles: [Role.SUPER_ADMIN, Role.ADMIN],
+        roles: [Role.SUPER_ADMIN, Role.ADMIN, Role.BRANCH_MANAGER],
       },
     ],
   },
@@ -106,10 +108,16 @@ export const navLinkGroups: NavLinkGroup[] = [
     title: "Operations",
     links: [
       {
+        title: "Branches & Hubs",
+        url: "/branches",
+        icon: Building2,
+        roles: [Role.SUPER_ADMIN, Role.ADMIN],
+      },
+      {
         title: "Reports",
         url: "/reports",
         icon: BarChart2,
-        roles: [Role.SUPER_ADMIN, Role.ADMIN],
+        roles: [Role.SUPER_ADMIN, Role.ADMIN, Role.BRANCH_MANAGER],
       },
       {
         title: "Settings",
