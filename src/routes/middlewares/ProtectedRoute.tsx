@@ -64,6 +64,7 @@ export default function ProtectedRoute({
           return <Navigate to='/delivery-personnel/dashboard' replace />;
         case "admin":
         case "super_admin":
+        case "branch_manager":
           return <Navigate to='/admin/dashboard' replace />;
         default:
           return <Navigate to='/' replace />;

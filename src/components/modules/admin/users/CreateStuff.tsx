@@ -34,6 +34,7 @@ import {
 } from "@/redux/features/user/user.api";
 import { toast } from "sonner";
 import { Role } from "@/types/user.type";
+import { useAuth } from "@/hooks/useAuth";
 import Password from "@/components/ui/password";
 
 const BRANCH_OPTIONS = [
@@ -56,7 +57,7 @@ const createStuffZodSchema = z
     defaultAddress: z
       .string()
       .min(10, "Address must be at least 10 characters"),
-    role: z.literal([Role.ADMIN, Role.DELIVERY_PERSONNEL]),
+    role: z.literal([Role.ADMIN, Role.BRANCH_MANAGER, Role.DELIVERY_PERSONNEL]),
     branch: z.string().optional(),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirmPassword: z.string(),
@@ -74,6 +75,9 @@ interface CreateDialogProps {
 }
 
 export function CreateStuffDialog({ open, onOpenChange }: CreateDialogProps) {
+  const { user } = useAuth();
+  const isBranchManager = user?.role === Role.BRANCH_MANAGER;
+
   const form = useForm<FormValues>({
     resolver: zodResolver(createStuffZodSchema),
     defaultValues: {
@@ -82,7 +86,7 @@ export function CreateStuffDialog({ open, onOpenChange }: CreateDialogProps) {
       password: "",
       confirmPassword: "",
       role: Role.DELIVERY_PERSONNEL,
-      branch: "Dhaka Metro",
+      branch: user?.branch || "Dhaka Metro",
       defaultAddress: "",
       phone: "",
     },
@@ -218,8 +222,15 @@ export function CreateStuffDialog({ open, onOpenChange }: CreateDialogProps) {
                         <SelectValue placeholder='Select a role' />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent>
-                      <SelectItem value={Role.ADMIN}>Admin</SelectItem>
+                      <SelectContent>
+                      {!isBranchManager && (
+                        <>
+                          <SelectItem value={Role.ADMIN}>Platform Admin</SelectItem>
+                          <SelectItem value={Role.BRANCH_MANAGER}>
+                            Branch Manager
+                          </SelectItem>
+                        </>
+                      )}
                       <SelectItem value={Role.DELIVERY_PERSONNEL}>
                         Delivery Personnel
                       </SelectItem>
@@ -233,7 +244,8 @@ export function CreateStuffDialog({ open, onOpenChange }: CreateDialogProps) {
               )}
             />
 
-            {form.watch("role") === Role.DELIVERY_PERSONNEL && (
+            {(form.watch("role") === Role.DELIVERY_PERSONNEL ||
+              form.watch("role") === Role.BRANCH_MANAGER) && (
               <FormField
                 control={form.control}
                 name='branch'
@@ -241,8 +253,9 @@ export function CreateStuffDialog({ open, onOpenChange }: CreateDialogProps) {
                   <FormItem>
                     <FormLabel>Assigned Branch / Hub</FormLabel>
                     <Select
+                      disabled={isBranchManager}
                       onValueChange={field.onChange}
-                      defaultValue={field.value || "Dhaka Metro"}>
+                      defaultValue={field.value || user?.branch || "Dhaka Metro"}>
                       <FormControl className='w-full'>
                         <SelectTrigger>
                           <SelectValue placeholder='Select branch' />

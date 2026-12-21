@@ -342,6 +342,49 @@ export const operationsApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["COURIER_TASKS", "PARCELS"],
     }),
+    // Branches / Hubs
+    getBranches: builder.query<
+      IResponse<
+        Array<{
+          _id: string;
+          name: string;
+          code: string;
+          zone: string;
+          address: string;
+          phone?: string;
+          isActive: boolean;
+        }>
+      >,
+      boolean | void
+    >({
+      query: (all = false) => ({
+        url: `/branches${all ? "?all=true" : ""}`,
+        method: "GET",
+      }),
+      providesTags: ["PARCELS"],
+    }),
+    createBranch: builder.mutation<
+      unknown,
+      { name: string; code: string; zone: string; address: string; phone?: string }
+    >({
+      query: (data) => ({
+        url: "/branches",
+        method: "POST",
+        data,
+      }),
+      invalidatesTags: ["PARCELS"],
+    }),
+    toggleBranchActive: builder.mutation<
+      unknown,
+      { id: string; isActive: boolean }
+    >({
+      query: ({ id, isActive }) => ({
+        url: `/branches/${id}`,
+        method: "PATCH",
+        data: { isActive },
+      }),
+      invalidatesTags: ["PARCELS"],
+    }),
   }),
 });
 
@@ -369,4 +412,7 @@ export const {
   useInitiateDeliveryOtpMutation,
   useCompleteCourierDeliveryMutation,
   useFailCourierDeliveryMutation,
+  useGetBranchesQuery,
+  useCreateBranchMutation,
+  useToggleBranchActiveMutation,
 } = operationsApi;
