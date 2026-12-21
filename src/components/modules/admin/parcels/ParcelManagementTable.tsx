@@ -1386,9 +1386,15 @@ function RowActions({ row }: { row: Row<IParcel> }) {
               <SelectContent>
                 {deliveryPersonnelList
                   .filter((p) => Boolean(p._id))
+                  .sort((a, b) => {
+                    const parcelZone = (row.original as { zone?: string })?.zone;
+                    const aMatch = parcelZone && a.branch === parcelZone ? 0 : 1;
+                    const bMatch = parcelZone && b.branch === parcelZone ? 0 : 1;
+                    return aMatch - bMatch;
+                  })
                   .map((p) => (
                     <SelectItem key={p._id} value={p._id || ""}>
-                      {p.name} ({p.email})
+                      {p.name} [{p.branch || "Dhaka Metro"}] ({p.email})
                     </SelectItem>
                   ))}
               </SelectContent>

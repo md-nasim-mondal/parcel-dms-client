@@ -92,6 +92,8 @@ export interface ICourierTaskItem {
   currentStatus: string;
   deliveryAddress?: string;
   pickupAddress?: string;
+  zone?: string;
+  otpChallengeActive?: boolean;
   fee?: number;
   weight?: number;
   sender?: { name?: string; phone?: string };

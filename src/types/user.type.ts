@@ -39,6 +39,7 @@ export interface IUser {
   email: string;
   password?: string;
   defaultAddress?: string;
+  branch?: string;
   savedAddresses?: ISavedAddress[];
   phone?: string;
   picture?: string;
