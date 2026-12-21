@@ -15,5 +15,16 @@ export default defineConfig({
   server: {
     port: 3000,
   },
-  build: { chunkSizeWarningLimit: 2000 },
+  build: {
+    chunkSizeWarningLimit: 2000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "react-router"],
+          "redux-vendor": ["@reduxjs/toolkit", "react-redux", "axios"],
+          "charts-vendor": ["recharts"],
+        },
+      },
+    },
+  },
 });

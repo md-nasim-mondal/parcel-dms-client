@@ -205,7 +205,7 @@ export function LoginForm() {
           <p className='text-xs font-medium text-center text-muted-foreground mb-2.5'>
             Demo Accounts (Quick Fill)
           </p>
-          <div className='grid grid-cols-3 gap-2'>
+          <div className='grid grid-cols-2 gap-2'>
             <Button
               type='button'
               variant='outline'
@@ -225,7 +225,7 @@ export function LoginForm() {
               onClick={() => {
                 form.setValue("email", "vilicab354@poesd.com");
                 form.setValue("password", "12345@Mn");
-                toast.info("Demo Customer (Sender) credentials filled");
+                toast.info("Demo Customer 1 credentials filled");
               }}>
               <UserCheck className='w-3 h-3 mr-1 shrink-0' />
               Customer 1
@@ -237,10 +237,22 @@ export function LoginForm() {
               onClick={() => {
                 form.setValue("email", "ciweto1555@ekuali.com");
                 form.setValue("password", "12345@Mn");
-                toast.info("Demo Customer (Receiver) credentials filled");
+                toast.info("Demo Customer 2 credentials filled");
               }}>
               <UserCheck className='w-3 h-3 mr-1 shrink-0' />
               Customer 2
+            </Button>
+            <Button
+              type='button'
+              variant='outline'
+              className='w-full text-[11px] px-2 h-auto py-2 bg-amber-50 text-amber-700 hover:bg-amber-100 border-amber-200 dark:bg-amber-900/20 dark:text-amber-300 dark:border-amber-800'
+              onClick={() => {
+                form.setValue("email", "courier.demo@swiftdrop.app");
+                form.setValue("password", "12345@Mn");
+                toast.info("Demo Courier credentials filled");
+              }}>
+              <UserCheck className='w-3 h-3 mr-1 shrink-0' />
+              Courier
             </Button>
           </div>
         </div>

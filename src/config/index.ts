@@ -1,3 +1,7 @@
+const rawBaseUrl = (
+  import.meta.env.VITE_BASE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
 export const config = {
-  baseApiUrl: `${import.meta.env.VITE_BASE_API_URL}/api/v1`,
+  baseApiUrl: `${rawBaseUrl}/api/v1`,
 };
