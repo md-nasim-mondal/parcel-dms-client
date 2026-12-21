@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { useForm, type SubmitHandler, type FieldValues } from "react-hook-form";
 import { toast } from "sonner";
-import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2, UserCheck } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
@@ -200,6 +200,50 @@ export function LoginForm() {
             Facebook
           </Button>
         </div> */}
+
+        <div className='mt-5 pt-4 border-t border-gray-200 dark:border-gray-700'>
+          <p className='text-xs font-medium text-center text-muted-foreground mb-2.5'>
+            Demo Accounts (Quick Fill)
+          </p>
+          <div className='grid grid-cols-3 gap-2'>
+            <Button
+              type='button'
+              variant='outline'
+              className='w-full text-[11px] px-2 h-auto py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800'
+              onClick={() => {
+                form.setValue("email", "bedonad434@ekuali.com");
+                form.setValue("password", "12345@Mn");
+                toast.info("Demo Admin credentials filled");
+              }}>
+              <UserCheck className='w-3 h-3 mr-1 shrink-0' />
+              Admin
+            </Button>
+            <Button
+              type='button'
+              variant='outline'
+              className='w-full text-[11px] px-2 h-auto py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border-emerald-200 dark:bg-emerald-900/20 dark:text-emerald-300 dark:border-emerald-800'
+              onClick={() => {
+                form.setValue("email", "vilicab354@poesd.com");
+                form.setValue("password", "12345@Mn");
+                toast.info("Demo Customer (Sender) credentials filled");
+              }}>
+              <UserCheck className='w-3 h-3 mr-1 shrink-0' />
+              Customer 1
+            </Button>
+            <Button
+              type='button'
+              variant='outline'
+              className='w-full text-[11px] px-2 h-auto py-2 bg-purple-50 text-purple-700 hover:bg-purple-100 border-purple-200 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-800'
+              onClick={() => {
+                form.setValue("email", "ciweto1555@ekuali.com");
+                form.setValue("password", "12345@Mn");
+                toast.info("Demo Customer (Receiver) credentials filled");
+              }}>
+              <UserCheck className='w-3 h-3 mr-1 shrink-0' />
+              Customer 2
+            </Button>
+          </div>
+        </div>
 
         <div className='mt-6 text-center text-sm text-gray-600 dark:text-gray-400 space-y-2'>
           <p>
