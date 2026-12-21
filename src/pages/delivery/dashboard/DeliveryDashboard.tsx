@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ParcelChatDrawer } from "@/components/shared/ParcelChatDrawer";
+import { useAuth } from "@/hooks/useAuth";
 import {
   useAcceptCourierTaskMutation,
   useCompleteCourierDeliveryMutation,
@@ -61,6 +62,10 @@ const FAILURE_REASONS = [
 ];
 
 export default function DeliveryDashboard() {
+  const { user } = useAuth();
+  const courierBranch = user?.branch || "Dhaka Metro";
+  const [branchOnly, setBranchOnly] = useState(false);
+
   const { data: tasksData, isLoading } = useGetCourierTasksQuery();
   const { data: historyData } = useGetCourierHistoryQuery();
   const [acceptTask] = useAcceptCourierTaskMutation();
@@ -84,7 +89,10 @@ export default function DeliveryDashboard() {
     trackingId: string;
   } | null>(null);
 
-  const tasks = tasksData?.data || [];
+  const rawTasks = tasksData?.data || [];
+  const tasks = branchOnly
+    ? rawTasks.filter((t) => !t.zone || t.zone === courierBranch)
+    : rawTasks;
   const history = historyData?.data || [];
 
   const pickupTasks = tasks.filter((t) =>
@@ -107,6 +115,10 @@ export default function DeliveryDashboard() {
 
   const handleCompleteSubmit = async () => {
     if (!completeModal) return;
+    if (completeModal.otpChallengeActive && !otpInput.trim()) {
+      toast.error("Please enter the 6-digit Delivery OTP from the customer.");
+      return;
+    }
     try {
       await completeDelivery({
         id: completeModal._id,
@@ -161,9 +173,16 @@ export default function DeliveryDashboard() {
                   : `Recipient: ${recipientName}`}
               </p>
             </div>
-            <Badge className="capitalize">
-              {task.currentStatus.replace(/_/g, " ")}
-            </Badge>
+            <div className="flex items-center gap-2">
+              {task.zone && (
+                <Badge variant="outline" className="text-xs">
+                  {task.zone}
+                </Badge>
+              )}
+              <Badge className="capitalize">
+                {task.currentStatus.replace(/_/g, " ")}
+              </Badge>
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
@@ -274,7 +293,7 @@ export default function DeliveryDashboard() {
                             id: task._id,
                             status: "out_for_delivery",
                           }).unwrap(),
-                        "Out for Delivery!"
+                        "Out for Delivery! Delivery OTP sent to customer."
                       )
                     }
                   >
@@ -333,13 +352,29 @@ export default function DeliveryDashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          Courier Operations Portal
-        </h1>
-        <p className="text-slate-600 dark:text-slate-400 mt-1">
-          Manage assigned pickups, hub handoffs, delivery OTP verification, and proof of delivery.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              Courier Operations Portal
+            </h1>
+            <Badge variant="secondary" className="text-xs">
+              Branch: {courierBranch}
+            </Badge>
+          </div>
+          <p className="text-slate-600 dark:text-slate-400 mt-1">
+            Manage assigned pickups, hub handoffs, customer OTP verification, and proof of delivery.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant={branchOnly ? "default" : "outline"}
+            onClick={() => setBranchOnly((v) => !v)}
+          >
+            {branchOnly ? `Showing: ${courierBranch}` : "Filter: My Branch"}
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
@@ -441,8 +476,15 @@ export default function DeliveryDashboard() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
+            {completeModal?.otpChallengeActive && (
+              <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                A 6-digit Delivery OTP was sent to the customer. Ask the customer for the code and enter it below to complete delivery.
+              </div>
+            )}
             <div className="space-y-1.5">
-              <Label htmlFor="delivery-otp">Delivery OTP (6 digits)</Label>
+              <Label htmlFor="delivery-otp">
+                Delivery OTP (6 digits){completeModal?.otpChallengeActive ? " *" : ""}
+              </Label>
               <Input
                 id="delivery-otp"
                 placeholder="e.g. 482910"

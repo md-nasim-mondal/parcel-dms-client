@@ -36,6 +36,18 @@ import { toast } from "sonner";
 import { Role } from "@/types/user.type";
 import Password from "@/components/ui/password";
 
+const BRANCH_OPTIONS = [
+  "Dhaka Metro",
+  "Dhaka Suburbs",
+  "Chattogram",
+  "Sylhet",
+  "Rajshahi",
+  "Khulna",
+  "Barishal",
+  "Rangpur",
+  "Mymensingh",
+];
+
 const createStuffZodSchema = z
   .object({
     name: z.string().min(3, "Name must be at least 3 characters"),
@@ -45,6 +57,7 @@ const createStuffZodSchema = z
       .string()
       .min(10, "Address must be at least 10 characters"),
     role: z.literal([Role.ADMIN, Role.DELIVERY_PERSONNEL]),
+    branch: z.string().optional(),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirmPassword: z.string(),
   })
@@ -69,6 +82,7 @@ export function CreateStuffDialog({ open, onOpenChange }: CreateDialogProps) {
       password: "",
       confirmPassword: "",
       role: Role.DELIVERY_PERSONNEL,
+      branch: "Dhaka Metro",
       defaultAddress: "",
       phone: "",
     },
@@ -218,6 +232,35 @@ export function CreateStuffDialog({ open, onOpenChange }: CreateDialogProps) {
                 </FormItem>
               )}
             />
+
+            {form.watch("role") === Role.DELIVERY_PERSONNEL && (
+              <FormField
+                control={form.control}
+                name='branch'
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Assigned Branch / Hub</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value || "Dhaka Metro"}>
+                      <FormControl className='w-full'>
+                        <SelectTrigger>
+                          <SelectValue placeholder='Select branch' />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {BRANCH_OPTIONS.map((b) => (
+                          <SelectItem key={b} value={b}>
+                            {b}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
 
             <FormField
               control={form.control}
