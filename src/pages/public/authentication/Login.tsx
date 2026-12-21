@@ -27,8 +27,7 @@ const Login = () => {
 
   return (
     <>
-
-      <div className='min-h-screen w-full bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-blue-950 dark:to-indigo-900 flex flex-col items-center justify-center p-4'>
+      <div className='min-h-screen w-full bg-linear-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-blue-950 dark:to-indigo-900 flex flex-col items-center justify-center p-4'>
         <div className='w-full max-w-md'>
           {/* Logo Section */}
           <div className='text-center mb-6'>
