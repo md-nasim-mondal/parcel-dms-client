@@ -460,25 +460,30 @@ export default function StatisticsPage() {
                   </thead>
                   <tbody>
                      {recentParcels.length > 0 ? (
-                        recentParcels.map((parcel: any) => (
+                        recentParcels.map((parcel) => {
+                           const statusVal =
+                              (parcel as { status?: string }).status ||
+                              parcel.currentStatus;
+                           return (
                            <tr key={parcel._id} className="bg-white border-b dark:bg-gray-900 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
-                              <td className="px-6 py-4 font-medium text-gray-900 dark:text-white">
-                                 {parcel.parcelId || parcel._id.slice(0, 8).toUpperCase()}
+                              <td className="px-6 py-4 font-mono font-medium text-gray-900 dark:text-white">
+                                 {parcel.trackingId || parcel._id.slice(0, 8).toUpperCase()}
                               </td>
                               <td className="px-6 py-4">{parcel.sender?.name || "Unknown"}</td>
                               <td className="px-6 py-4">
                                  <span className={`px-2 py-1 rounded-full text-xs ${
-                                    (parcel.currentStatus || parcel.status) === 'delivered' ? 'bg-green-100 text-green-800' : 
-                                    (parcel.currentStatus || parcel.status) === 'pending' ? 'bg-yellow-100 text-yellow-800' : 
+                                    statusVal === 'delivered' ? 'bg-green-100 text-green-800' :
+                                    statusVal === 'requested' ? 'bg-amber-100 text-amber-800' :
                                     'bg-blue-100 text-blue-800'
                                  }`}>
-                                    {parcel.currentStatus || parcel.status || "Unknown"}
+                                    {statusVal || "Unknown"}
                                  </span>
                               </td>
-                              <td className="px-6 py-4">{new Date(parcel.createdAt).toLocaleDateString()}</td>
+                              <td className="px-6 py-4">{parcel.createdAt ? new Date(parcel.createdAt).toLocaleDateString() : "—"}</td>
                               <td className="px-6 py-4">৳{parcel.fee || 0}</td>
                            </tr>
-                        ))
+                           );
+                        })
                      ) : (
                         <tr>
                            <td colSpan={5} className="px-6 py-4 text-center text-gray-500">

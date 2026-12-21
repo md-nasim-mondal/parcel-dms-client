@@ -4,7 +4,7 @@
 
 ## Overview
 
-The Parcel Delivery Management System is a comprehensive web application designed to streamline the parcel delivery process. This client-side application provides an intuitive interface for different user roles including senders, receivers, and administrators to manage the entire parcel delivery lifecycle.
+The SwiftDrop Parcel Delivery Management System client is a modern logistics web application built with React 19, TypeScript, Vite, Redux Toolkit / RTK Query, and Tailwind CSS. It provides role-tailored portals for **Customers** (unified sending, receiving, and Address Book), **Delivery Personnel**, **Admins**, and **Super Admins**.
 
 🔗 **Live Demo**: [https://parcel-dms.vercel.app](https://parcel-dms.vercel.app)
 🔗 **Backend Repository**: `https://github.com/md-nasim-mondal/parcel-dms-server`
@@ -17,25 +17,18 @@ The Parcel Delivery Management System is a comprehensive web application designe
 - **Responsive Design**: Fully responsive UI that works on desktop and mobile devices
 - **Dark/Light Mode**: Theme switching capability for better user experience
 
-### For Senders
-- **Dashboard**: Overview of all sent parcels and delivery statistics
-- **Parcel Management**: Create, view, and manage parcels
-- **Status Tracking**: Monitor the status of all sent parcels
-- **Parcel Cancellation**: Cancel parcels if not yet dispatched
+### For Customers (Unified Sender & Receiver)
+- **Customer Overview**: Real-time KPIs for outgoing shipments, incoming parcels, completed deliveries, and shipping spend
+- **Parcel Booking & Pickup Scheduling**: Server-calculated fee breakdown, pickup slot selection, and guest-receiver support
+- **Address Book**: Save, set default, and quick-fill pickup and recipient addresses
+- **Shipments & Incoming Parcels**: Track outgoing parcels, view incoming deliveries, inspect status timelines, and view delivery history
 
-### For Receivers
-- **Dashboard**: View incoming parcels and delivery history
-- **Incoming Parcels**: Manage and track parcels that are being delivered
-- **Delivery History**: Access history of all received parcels
-- **Delivery Confirmation**: Confirm parcel delivery upon receipt
+### For Delivery Personnel
+- **Mobile-First Courier Portal**: Accept/reject tasks, confirm pickups, update hub/transit/OFD status, verify Delivery OTP or POD signature/photo, and report failed deliveries
 
-### For Administrators
-- **Admin Dashboard**: Comprehensive overview of system activities
-- **User Management**: Manage all users in the system (block/unblock users)
-- **Parcel Management**: View and update the status of all parcels
-- **Delivery Personnel Assignment**: Assign delivery personnel to parcels
-- **Detailed Reports**: Generate and view detailed reports
-- **Coupon Management**: Create and manage discount coupons
+### For Administrators & Super Admins
+- **Admin Operations**: User & parcel management, pickup/delivery courier assignment, operational settings, and real-time analytics reports
+- **Super Admin Oversight**: Platform-wide role distribution, admin governance, migration health, and parcel audit event visibility
 
 ## Technologies Used
 
@@ -337,17 +330,9 @@ The client application communicates with the backend API for all data operations
 - Dynamic fee calculation
 - Coupon system
 
-## Test Credentials
+## Local Testing & Roles
 
-For testing purposes, you can use these credentials:
-// ADMIN
-Email: bedonad434@ekuali.com Password: 12345@Mn
-
-// SENDER
-Email: vilicab354@poesd.com Password: 12345@Mn
-
-// RECEIVER
-Email: ciweto1555@ekuali.com Password: 12345@Mn
+For local development, register new accounts via `/register` (Sender or Receiver) or seed an Admin account via `SUPER_ADMIN_EMAIL` / `SUPER_ADMIN_PASSWORD` in the backend environment configuration. Never commit or expose active credentials in source code or documentation.
 
 
 ## Deployment

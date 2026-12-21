@@ -1,12 +1,29 @@
 export const Role = {
   SUPER_ADMIN: "super_admin",
   ADMIN: "admin",
+  CUSTOMER: "customer",
   SENDER: "sender",
   RECEIVER: "receiver",
   DELIVERY_PERSONNEL: "delivery_personnel",
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role];
+
+export const isCustomerRole = (r?: string): boolean =>
+  r === Role.CUSTOMER || r === Role.SENDER || r === Role.RECEIVER;
+
+export interface ISavedAddress {
+  _id?: string;
+  label: string;
+  address: string;
+  district?: string;
+  city?: string;
+  area?: string;
+  postalCode?: string;
+  contactName?: string;
+  contactPhone?: string;
+  isDefault?: boolean;
+}
 
 export const IsActive = {
   ACTIVE: "active",
@@ -22,6 +39,7 @@ export interface IUser {
   email: string;
   password?: string;
   defaultAddress?: string;
+  savedAddresses?: ISavedAddress[];
   phone?: string;
   picture?: string;
   role: Role;

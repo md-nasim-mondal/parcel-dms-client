@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Outlet, useLocation, Link } from "react-router"; // Link import
 import { ModeToggle } from "./ModeToggler";
+import { NotificationBell } from "@/components/shared/NotificationBell";
 import React from "react";
 
 const generateBreadcrumbs = (pathname: string) => {
@@ -82,7 +83,8 @@ export default function DashboardLayout() {
                 </BreadcrumbList>
               </Breadcrumb>
             </div>
-            <div className='ml-auto'>
+            <div className='ml-auto flex items-center gap-2'>
+              <NotificationBell />
               <ModeToggle />
             </div>
           </header>

@@ -110,6 +110,11 @@ import {
 } from "@/redux/features/parcel/parcel.api";
 import { useGetAllUsersQuery } from "@/redux/features/user/user.api";
 import {
+  useAssignPickupPersonnelMutation,
+  useInitiateReturnMutation,
+} from "@/redux/features/operations/operations.api";
+import { ParcelChatDrawer } from "@/components/shared/ParcelChatDrawer";
+import {
     ParcelStatus,
     ParcelType,
     ShippingType,
@@ -1036,10 +1041,20 @@ function RowActions({ row }: { row: Row<IParcel> }) {
   // --- State for controlling the open/close state of the dialogs. ---
   const [open, setOpen] = useState(false);
   const [openBlock, setOpenBlock] = useState(false);
+  const [openPickup, setOpenPickup] = useState(false);
+  const [openReturn, setOpenReturn] = useState(false);
+  const [openChat, setOpenChat] = useState(false);
+  const [selectedPickupCourier, setSelectedPickupCourier] = useState("");
+  const [returnReason, setReturnReason] = useState("");
+  const [returnCourierId, setReturnCourierId] = useState("");
 
   // --- RTK Query mutations for updating parcel status and blocking a parcel. ---
   const [updateStatusAndPersonnel, { isLoading, isError, error }] =
     useUpdateStatusAndPersonnelMutation();
+  const [assignPickup, { isLoading: isAssigningPickup }] =
+    useAssignPickupPersonnelMutation();
+  const [initiateReturn, { isLoading: isInitiatingReturn }] =
+    useInitiateReturnMutation();
   const [
     blockParcel,
     { isLoading: isBlocking, isError: isBlockingError, error: blockingError },
@@ -1340,7 +1355,139 @@ function RowActions({ row }: { row: Row<IParcel> }) {
             </DialogContent>
           </Dialog>
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => setOpenPickup(true)}>
+          <span>Assign Pickup Courier</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setOpenReturn(true)}>
+          <span>Initiate Return</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setOpenChat(true)}>
+          <span>Open Parcel Chat</span>
+        </DropdownMenuItem>
       </DropdownMenuContent>
+
+      {/* Assign Pickup Courier Dialog */}
+      <Dialog open={openPickup} onOpenChange={setOpenPickup}>
+        <DialogContent className='sm:max-w-[425px]'>
+          <DialogHeader>
+            <DialogTitle>Assign Pickup Courier</DialogTitle>
+            <DialogDescription>
+              Assign an active delivery personnel to collect {row.original?.trackingId}.
+            </DialogDescription>
+          </DialogHeader>
+          <div className='space-y-4'>
+            <Select
+              value={selectedPickupCourier}
+              onValueChange={setSelectedPickupCourier}>
+              <SelectTrigger className='w-full'>
+                <SelectValue placeholder='Select pickup courier' />
+              </SelectTrigger>
+              <SelectContent>
+                {deliveryPersonnelList
+                  .filter((p) => Boolean(p._id))
+                  .map((p) => (
+                    <SelectItem key={p._id} value={p._id || ""}>
+                      {p.name} ({p.email})
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <DialogFooter>
+            <Button variant='outline' onClick={() => setOpenPickup(false)}>
+              Cancel
+            </Button>
+            <Button
+              disabled={!selectedPickupCourier || isAssigningPickup}
+              onClick={async () => {
+                try {
+                  await assignPickup({
+                    id: row.original._id,
+                    pickupPersonnelId: selectedPickupCourier,
+                  }).unwrap();
+                  toast.success("Pickup courier assigned!");
+                  setOpenPickup(false);
+                } catch (e: any) {
+                  toast.error(e?.data?.message || "Failed to assign pickup");
+                }
+              }}>
+              {isAssigningPickup ? "Assigning..." : "Assign Pickup"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Initiate Return Dialog */}
+      <Dialog open={openReturn} onOpenChange={setOpenReturn}>
+        <DialogContent className='sm:max-w-[425px]'>
+          <DialogHeader>
+            <DialogTitle>Initiate Return to Sender</DialogTitle>
+            <DialogDescription>
+              Record return reason for {row.original?.trackingId}.
+            </DialogDescription>
+          </DialogHeader>
+          <div className='space-y-4'>
+            <div className='space-y-1.5'>
+              <Label>Return Reason</Label>
+              <Input
+                placeholder='e.g. 3 failed delivery attempts'
+                value={returnReason}
+                onChange={(e) => setReturnReason(e.target.value)}
+              />
+            </div>
+            <div className='space-y-1.5'>
+              <Label>Return Courier (Optional)</Label>
+              <Select
+                value={returnCourierId}
+                onValueChange={setReturnCourierId}>
+                <SelectTrigger className='w-full'>
+                  <SelectValue placeholder='Select courier' />
+                </SelectTrigger>
+                <SelectContent>
+                  {deliveryPersonnelList
+                    .filter((p) => Boolean(p._id))
+                    .map((p) => (
+                      <SelectItem key={p._id} value={p._id || ""}>
+                        {p.name}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant='outline' onClick={() => setOpenReturn(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant='destructive'
+              disabled={!returnReason.trim() || isInitiatingReturn}
+              onClick={async () => {
+                try {
+                  await initiateReturn({
+                    id: row.original._id,
+                    reason: returnReason.trim(),
+                    courierId: returnCourierId || undefined,
+                  }).unwrap();
+                  toast.success("Return to sender initiated!");
+                  setOpenReturn(false);
+                } catch (e: any) {
+                  toast.error(e?.data?.message || "Failed to initiate return");
+                }
+              }}>
+              {isInitiatingReturn ? "Submitting..." : "Initiate Return"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <ParcelChatDrawer
+        parcelId={row.original?._id}
+        trackingId={row.original?.trackingId}
+        open={openChat}
+        onOpenChange={setOpenChat}
+      />
     </DropdownMenu>
   );
 }

@@ -27,14 +27,14 @@ export const parcelApi = baseApi.injectEndpoints({
         method: "PATCH",
         data: { status, note },
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     confirmDelivery: builder.mutation({
       query: (id) => ({
         url: `/parcels/${id}/confirm-delivery`,
         method: "PATCH",
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     // Sender
     createParcel: builder.mutation<IResponse<IParcel>, Partial<IParcel>>({
@@ -43,7 +43,7 @@ export const parcelApi = baseApi.injectEndpoints({
         method: "POST",
         data,
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     cancelParcel: builder.mutation<unknown, { id: string; note: string }>({
       query: ({ id, note }) => ({
@@ -51,14 +51,14 @@ export const parcelApi = baseApi.injectEndpoints({
         method: "POST",
         data: { note },
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     deleteParcel: builder.mutation<unknown, string>({
       query: (id) => ({
         url: `/parcels/delete/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     getParcelStatusLog: builder.query<IResponse<IParcel>, string | undefined>({
       query: (id) => ({
@@ -118,7 +118,7 @@ export const parcelApi = baseApi.injectEndpoints({
         url: `/parcels/confirm/${id}`,
         method: "PATCH",
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     // admin
     getAllParcels: builder.query<IResponse<IParcel[]>, IParcelParams>({
@@ -145,7 +145,7 @@ export const parcelApi = baseApi.injectEndpoints({
         method: "PATCH",
         data,
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     blockParcel: builder.mutation<
       unknown,
@@ -156,7 +156,7 @@ export const parcelApi = baseApi.injectEndpoints({
         method: "PATCH",
         data,
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     adminCreateParcel: builder.mutation<IResponse<IParcel>, Partial<IParcel>>({
       query: (data) => ({
@@ -164,7 +164,7 @@ export const parcelApi = baseApi.injectEndpoints({
         method: "POST",
         data,
       }),
-      invalidatesTags: ["PARCELS"],
+      invalidatesTags: ["PARCELS", "STATS", "SLOTS"],
     }),
     getParcelAnalytics: builder.query<IResponse<IAnalyticsData>, void>({
       query: () => ({

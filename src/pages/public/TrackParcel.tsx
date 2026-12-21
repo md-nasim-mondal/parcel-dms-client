@@ -23,7 +23,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { Role } from "@/types/user.type";
 
 // TypeScript Interfaces
 interface IStatusLog {
@@ -79,7 +78,7 @@ export default function TrackingPage() {
     { data: trackResult, isLoading, isFetching, isError, error },
   ] = useLazyTrackParcelQuery();
 
-  const searchAttempted = trackResult !== undefined;
+  const searchAttempted = trackResult !== undefined || isError;
 
   const shipmentData = useMemo(() => {
     if (!trackResult?.success || !trackResult.data) return null;
@@ -270,13 +269,6 @@ export default function TrackingPage() {
                                 <MapPin className='w-3 h-3' /> {event.location}
                               </p>
                             )}
-                            <p className='text-xs text-muted-foreground/80 mt-1'>
-                              Updated by: {event.updatedBy?.name} (
-                              {event?.updatedBy?.role === Role.SUPER_ADMIN
-                                ? "ADMIN"
-                                : event?.updatedBy?.role?.toUpperCase()}
-                              )
-                            </p>
                             <p className='text-xs text-muted-foreground/70 mt-1'>
                               {formatDate(event.updatedAt)}
                             </p>

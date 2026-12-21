@@ -47,11 +47,9 @@ const ReceiverDashboard = () => {
   const incomingParcels = incomingParcelsData?.data || [];
 
   const stats = statsData?.data || {
-    pending: 0,
-    processing: 0,
-    shipped: 0,
-    delivered: 0,
-    cancelled: 0,
+    totalIncomingParcels: 0,
+    totalInTransitParcels: 0,
+    totalDeliveredParcels: 0,
   };
 
   if (isLoading || isLoadingIncomingParcels || isLoadingDeliveredParcels) {

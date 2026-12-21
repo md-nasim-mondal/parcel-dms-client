@@ -11,7 +11,13 @@ export interface IResponse<T> {
   },
 }
 
-export type TRole = "super_admin" | "admin" | "sender" | "receiver";
+export type TRole =
+  | "super_admin"
+  | "admin"
+  | "customer"
+  | "sender"
+  | "receiver"
+  | "delivery_personnel";
 
 type ZodIssue = {
   code: string;

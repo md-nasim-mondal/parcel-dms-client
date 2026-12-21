@@ -14,7 +14,6 @@ import {
     User,
     Phone,
     ArrowRight,
-    UserCheck,
     Loader2,
     MapPin,
 } from "lucide-react"; // MapPin icon import kora hoyeche
@@ -32,19 +31,11 @@ import {
     FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
 
 // import { config } from "@/config";
 
-export const Role = { SENDER: "sender", RECEIVER: "receiver" } as const;
+export const Role = { CUSTOMER: "customer" } as const;
 
-// Step 1: registerSchema te defaultAddress field add kora hoyeche
 export const registerSchema = z
   .object({
     name: z.string().min(3, "Name must be at least 3 characters"),
@@ -52,10 +43,7 @@ export const registerSchema = z
     phone: z.string().min(11, "Phone number must be at least 11 digits"),
     defaultAddress: z
       .string()
-      .min(10, "Address must be at least 10 characters"), // Notun field
-    role: z.enum([Role.SENDER, Role.RECEIVER], {
-      message: "Please select a role",
-    }),
+      .min(10, "Address must be at least 10 characters"),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirmPassword: z.string(),
   })
@@ -85,7 +73,7 @@ export function RegisterForm() {
 
   const onSubmit = async (data: z.infer<typeof registerSchema>) => {
     try {
-      await register(data).unwrap();
+      await register({ ...data, role: Role.CUSTOMER }).unwrap();
       toast.success("Account created successfully! Please verify your email.");
       navigate("/verify", { state: { email: data.email }, replace: true });
     } catch (error: any) {
@@ -188,32 +176,9 @@ export function RegisterForm() {
               )}
             />
 
-            <FormField
-              control={form.control}
-              name='role'
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Register as a</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}>
-                    <FormControl>
-                      <div className='relative'>
-                        <UserCheck className='absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 z-10' />
-                        <SelectTrigger className='pl-9'>
-                          <SelectValue placeholder='Select a role' />
-                        </SelectTrigger>
-                      </div>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value={Role.SENDER}>Sender</SelectItem>
-                      <SelectItem value={Role.RECEIVER}>Receiver</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <div className='rounded-lg border border-border/70 bg-muted/40 px-3 py-2 text-xs text-muted-foreground'>
+              Your unified SwiftDrop Customer account lets you both send parcels and track incoming deliveries.
+            </div>
 
             <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
               <FormField

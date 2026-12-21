@@ -1,7 +1,7 @@
 import { useAuth } from "@/hooks/useAuth";
 import { Navigate, useLocation } from "react-router";
-import { toast } from "sonner";
 import DashboardSkeleton from "@/components/shared/skeletons/DashboardSkeleton";
+import { isCustomerRole } from "@/types/user.type";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -22,7 +22,6 @@ export default function ProtectedRoute({
 
   // If not authenticated, redirect to login
   if (!isAuthenticated) {
-    toast.error("Please login to access this page");
     return (
       <Navigate
         to='/login'
@@ -45,7 +44,9 @@ export default function ProtectedRoute({
     const allowedRoles = Array.isArray(requiredRole)
       ? requiredRole
       : [requiredRole];
-    const hasAccess = allowedRoles.includes(user.role);
+    const hasAccess = allowedRoles.some((r) =>
+      r === "customer" ? isCustomerRole(user.role) : r === user.role
+    );
 
     if (!hasAccess) {
       console.log(
@@ -55,10 +56,12 @@ export default function ProtectedRoute({
 
       // Redirect to appropriate dashboard based on user's actual role
       switch (user.role) {
+        case "customer":
         case "sender":
-          return <Navigate to='/sender/dashboard' replace />;
         case "receiver":
-          return <Navigate to='/receiver/dashboard' replace />;
+          return <Navigate to='/customer/dashboard' replace />;
+        case "delivery_personnel":
+          return <Navigate to='/delivery-personnel/dashboard' replace />;
         case "admin":
         case "super_admin":
           return <Navigate to='/admin/dashboard' replace />;

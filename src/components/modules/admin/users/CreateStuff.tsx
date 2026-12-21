@@ -33,13 +33,25 @@ import {
   useCreateDeliveryPersonnelMutation,
 } from "@/redux/features/user/user.api";
 import { toast } from "sonner";
-import { registerSchema } from "../../authentication/RegisterForm";
 import { Role } from "@/types/user.type";
 import Password from "@/components/ui/password";
 
-const createStuffZodSchema = registerSchema.omit({ role: true }).safeExtend({
-  role: z.literal([Role.ADMIN, Role.DELIVERY_PERSONNEL]),
-});
+const createStuffZodSchema = z
+  .object({
+    name: z.string().min(3, "Name must be at least 3 characters"),
+    email: z.string().email("Please enter a valid email address"),
+    phone: z.string().min(11, "Phone number must be at least 11 digits"),
+    defaultAddress: z
+      .string()
+      .min(10, "Address must be at least 10 characters"),
+    role: z.literal([Role.ADMIN, Role.DELIVERY_PERSONNEL]),
+    password: z.string().min(8, "Password must be at least 8 characters"),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 type FormValues = z.infer<typeof createStuffZodSchema>;
 

@@ -909,7 +909,7 @@ function RowActions({ row }: { row: Row<IParcel> }) {
       <DropdownMenuContent align='end'>
         <DropdownMenuGroup>
           <DropdownMenuItem>
-            <Link to={`/sender/dashboard/parcels/status/${row.original?._id}`}>
+            <Link to={`/customer/dashboard/parcels/status/${row.original?._id}`}>
               <span>Show Status</span>
             </Link>
           </DropdownMenuItem>

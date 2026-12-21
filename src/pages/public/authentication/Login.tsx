@@ -1,5 +1,6 @@
 import { LoginForm } from "@/components/modules/authentication/LoginForm";
 import { useAuth } from "@/hooks/useAuth";
+import { getRoleBasedPathPrefix } from "@/hooks/useSidebarLinks";
 import { Package, Truck } from "lucide-react";
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
@@ -10,7 +11,9 @@ const Login = () => {
 
   useEffect(() => {
     if (!isLoading && user) {
-      navigate("/");
+      navigate(`${getRoleBasedPathPrefix(user.role)}/dashboard`, {
+        replace: true,
+      });
     }
   }, [user, isLoading, navigate]);
 
