@@ -3,14 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { useForm, type SubmitHandler, type FieldValues } from "react-hook-form";
 import { toast } from "sonner";
-import {
-  Eye,
-  EyeOff,
-  Mail,
-  Lock,
-  ArrowRight,
-  Loader2,
-} from "lucide-react";
+import { Eye, EyeOff, Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
@@ -54,7 +47,7 @@ export function LoginForm() {
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     try {
       const res = await login(
-        data as { email: string; password: string }
+        data as { email: string; password: string },
       ).unwrap();
       if (res.success) {
         toast.success("Logged in successfully!");
@@ -126,7 +119,9 @@ export function LoginForm() {
                       />
                       <button
                         type='button'
-                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        aria-label={
+                          showPassword ? "Hide password" : "Show password"
+                        }
                         onClick={() => setShowPassword(!showPassword)}
                         className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400'>
                         {showPassword ? (
@@ -142,7 +137,7 @@ export function LoginForm() {
               )}
             />
 
-            <Button type='submit' className='w-full !mt-6' disabled={isLoading}>
+            <Button type='submit' className='w-full mt-6!' disabled={isLoading}>
               {isLoading ? (
                 <Loader2 className='w-4 h-4 animate-spin mr-2' />
               ) : (
