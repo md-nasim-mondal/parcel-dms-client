@@ -44,7 +44,7 @@ export default function Home() {
     },
     {
       q: "Do you offer package insurance?",
-      a: "Yes, all our premium plans include insurance coverage up to $5000. Standard and express plans offer optional insurance add-ons starting at $2.99 for basic coverage.",
+      a: "Yes, all our premium plans include insurance coverage up to ৳50,000. Standard and express plans offer optional insurance add-ons starting at ৳150 for basic coverage.",
     },
     {
       q: "How long does international shipping take?",

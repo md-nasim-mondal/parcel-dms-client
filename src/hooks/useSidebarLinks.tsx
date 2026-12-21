@@ -7,16 +7,20 @@ import {
   Users,
   History,
   LayoutGrid,
-  // BarChart2,
+  BarChart2,
+  Settings,
+  MapPin,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import { Role } from "@/types/user.type";
+import { Role, isCustomerRole } from "@/types/user.type";
 
-// This helper function is correct and needs no changes.
+// Map each role to its route prefix; legacy sender/receiver map to /customer
 export const getRoleBasedPathPrefix = (
   userRole: string | undefined
 ): string => {
   if (!userRole) return "";
+  if (isCustomerRole(userRole)) return "/customer";
   switch (userRole) {
     case Role.SUPER_ADMIN:
       return "/admin";
@@ -51,34 +55,39 @@ export const navLinkGroups: NavLinkGroup[] = [
         roles: [Role.SUPER_ADMIN, Role.ADMIN],
       },
       {
-        title: "Book Parcel",
+        title: "Send a Parcel",
         url: "/book-parcel",
         icon: Truck,
-        roles: [Role.SENDER],
+        roles: [Role.CUSTOMER],
       },
       {
-        title: "My Parcels",
+        title: "My Shipments",
         url: "/parcels",
         icon: Package,
-        roles: [Role.SENDER],
+        roles: [Role.CUSTOMER],
       },
       {
         title: "Incoming Parcels",
         url: "/incoming-parcels",
         icon: Truck,
-        roles: [Role.RECEIVER],
+        roles: [Role.CUSTOMER],
       },
       {
         title: "Delivery History",
         url: "/delivery-history",
         icon: History,
-        roles: [Role.RECEIVER, Role.DELIVERY_PERSONNEL],
+        roles: [Role.CUSTOMER],
       },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
       {
-        title: "My Tasks",
-        url: "/my-tasks",
-        icon: Truck,
-        roles: [Role.DELIVERY_PERSONNEL],
+        title: "Address Book",
+        url: "/addresses",
+        icon: MapPin,
+        roles: [Role.CUSTOMER],
       },
     ],
   },
@@ -93,23 +102,29 @@ export const navLinkGroups: NavLinkGroup[] = [
       },
     ],
   },
-  // {
-  //   title: "System",
-  //   links: [
-  //     {
-  //       title: "Reports",
-  //       url: "/reports",
-  //       icon: BarChart2,
-  //       roles: [Role.SUPER_ADMIN, Role.ADMIN],
-  //     },
-  //     {
-  //       title: "Settings",
-  //       url: "/settings",
-  //       icon: LayoutGrid, // Using a generic icon for now
-  //       roles: [Role.SUPER_ADMIN, Role.ADMIN],
-  //     },
-  //   ],
-  // },
+  {
+    title: "Operations",
+    links: [
+      {
+        title: "Reports",
+        url: "/reports",
+        icon: BarChart2,
+        roles: [Role.SUPER_ADMIN, Role.ADMIN],
+      },
+      {
+        title: "Settings",
+        url: "/settings",
+        icon: Settings,
+        roles: [Role.SUPER_ADMIN, Role.ADMIN],
+      },
+      {
+        title: "System Oversight",
+        url: "/oversight",
+        icon: ShieldCheck,
+        roles: [Role.SUPER_ADMIN],
+      },
+    ],
+  },
 ];
 
 /**
@@ -136,14 +151,20 @@ export function useSidebarLinks() {
     const topGroup = {
       title: "Dashboard",
       links: addPrefixToUrls([
-        { title: "Statistics", url: "", icon: LayoutGrid },
+        {
+          title: isCustomerRole(userRole) ? "Overview" : "Statistics",
+          url: "",
+          icon: LayoutGrid,
+        },
       ]),
     };
+
+    const effectiveRole = isCustomerRole(userRole) ? Role.CUSTOMER : userRole;
 
     const filteredGroups = navLinkGroups
       .map((group) => ({
         ...group,
-        links: group.links.filter((link) => link.roles.includes(userRole)),
+        links: group.links.filter((link) => link.roles.includes(effectiveRole)),
       }))
       .filter((group) => group.links.length > 0)
       .map((group) => ({

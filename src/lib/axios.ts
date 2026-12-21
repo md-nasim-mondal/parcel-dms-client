@@ -74,9 +74,14 @@ axiosInstance.interceptors.response.use(
     };
 
     if (
-      error.response.status === 500 &&
-      error.response.data.message === "jwt expired" &&
-      !originalRequest._retry
+      (error?.response?.status === 401 ||
+        (error?.response?.status === 500 &&
+          error?.response?.data?.message === "jwt expired")) &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !originalRequest.url?.includes("/auth/refresh-token") &&
+      !originalRequest.url?.includes("/auth/login") &&
+      !originalRequest.url?.includes("/auth/register")
     ) {
       console.log("Your token is expired");
 

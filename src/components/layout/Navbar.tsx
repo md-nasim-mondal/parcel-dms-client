@@ -58,11 +58,15 @@ const navigationLinks = [
 ];
 
 const dashboardLinks = {
-  sender: { href: "/sender/dashboard", label: "Sender Dashboard" },
-  receiver: { href: "/receiver/dashboard", label: "Receiver Dashboard" },
+  customer: { href: "/customer/dashboard", label: "Customer Dashboard" },
+  sender: { href: "/customer/dashboard", label: "Customer Dashboard" },
+  receiver: { href: "/customer/dashboard", label: "Customer Dashboard" },
   admin: { href: "/admin/dashboard", label: "Admin Dashboard" },
   super_admin: { href: "/admin/dashboard", label: "Admin Dashboard" },
-  delivery_men: { href: "/delivery-men/dashboard", label: "Delivery Dashboard" },
+  delivery_personnel: {
+    href: "/delivery-personnel/dashboard",
+    label: "Delivery Dashboard",
+  },
 };
 
 export default function Navbar() {

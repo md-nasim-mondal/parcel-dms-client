@@ -17,6 +17,20 @@ export const statsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["USER", "USERS", "STATS"],
     }),
+    getCustomerStats: builder.query<any, void>({
+      query: () => ({
+        url: "/stats/customer",
+        method: "GET",
+      }),
+      providesTags: ["STATS", "PARCELS"],
+    }),
+    getSuperAdminOversight: builder.query<any, void>({
+      query: () => ({
+        url: "/stats/super-admin",
+        method: "GET",
+      }),
+      providesTags: ["STATS", "USER", "USERS", "PARCELS"],
+    }),
     getSenderStats: builder.query<any, void>({
       query: () => ({
         url: "/stats/sender",
@@ -37,6 +51,8 @@ export const statsApi = baseApi.injectEndpoints({
 export const {
   useGetParcelStatsQuery,
   useGetUserStatsQuery,
+  useGetCustomerStatsQuery,
+  useGetSuperAdminOversightQuery,
   useGetSenderStatsQuery,
   useGetReceiverStatsQuery,
 } = statsApi;

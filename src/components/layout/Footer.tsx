@@ -59,7 +59,7 @@ export default function Footer() {
               {[
                 { label: 'About Us', href: '/about' },
                 { label: 'Our Services', href: '/services' },
-                { label: 'Careers', href: '/careers' },
+                { label: 'Track Parcel', href: '/track-parcel' },
                 { label: 'Blog', href: '/blog' },
                 { label: 'Contact Us', href: '/contact' }
               ].map((item) => (
@@ -81,7 +81,7 @@ export default function Footer() {
              <div className="mt-4 space-y-4">
               <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-300">
                 <Phone className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <span className="text-sm">+1 (555) 123-4567</span>
+                <span className="text-sm">+880 1700-000000</span>
               </div>
               <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-300">
                 <Mail className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
@@ -89,7 +89,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-3 text-gray-600 dark:text-gray-300">
                 <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                <span className="text-sm">123 Delivery St, New York, NY 10001</span>
+                <span className="text-sm">Banani, Dhaka 1213, Bangladesh</span>
               </div>
             </div>
           </div>
@@ -129,7 +129,7 @@ export default function Footer() {
               <Link to="/terms" className="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                 Terms of Service
               </Link>
-              <Link to="/cookie" className="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+              <Link to="/privacy" className="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                 Cookie Policy
               </Link>
             </div>

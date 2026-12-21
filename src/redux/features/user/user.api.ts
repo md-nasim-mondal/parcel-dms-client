@@ -1,6 +1,6 @@
 import { baseApi } from "@/redux/api/baseApi";
 import type { IResponse } from "@/types";
-import type { IUser, IUserParams } from "@/types/user.type";
+import type { IUser, IUserParams, ISavedAddress } from "@/types/user.type";
 
 export const userApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -79,6 +79,31 @@ export const userApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ["USER", "USERS"],
     }),
+    getSavedAddresses: builder.query<IResponse<ISavedAddress[]>, void>({
+      query: () => ({
+        url: "/users/me/addresses",
+        method: "GET",
+      }),
+      providesTags: ["USER"],
+    }),
+    addSavedAddress: builder.mutation<
+      IResponse<ISavedAddress[]>,
+      Omit<ISavedAddress, "_id">
+    >({
+      query: (data) => ({
+        url: "/users/me/addresses",
+        method: "POST",
+        data,
+      }),
+      invalidatesTags: ["USER"],
+    }),
+    deleteSavedAddress: builder.mutation<IResponse<ISavedAddress[]>, string>({
+      query: (addressId) => ({
+        url: `/users/me/addresses/${addressId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["USER"],
+    }),
   }),
 });
 
@@ -92,4 +117,7 @@ export const {
   useCreateAdminMutation,
   useCreateDeliveryPersonnelMutation,
   useBlockUserByIdMutation,
+  useGetSavedAddressesQuery,
+  useAddSavedAddressMutation,
+  useDeleteSavedAddressMutation,
 } = userApi;

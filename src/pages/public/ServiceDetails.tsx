@@ -12,14 +12,14 @@ export default function ServiceDetails() {
       id: id,
       title: "Express Delivery", // Dynamic based on ID in real app
       description: "Fastest delivery option for urgent parcels. Guaranteed same-day or next-day delivery depending on location.",
-      price: "$19.99",
+      price: "৳180",
       features: [
           "Same-day delivery in metro areas",
           "Real-time GPS tracking",
           "Priority handling and support",
           "SMS and Email notifications",
           "Money-back guarantee for delays",
-          "Insurance included up to $500"
+          "Insurance included up to ৳50,000"
       ],
       specs: [
           { label: "Max Weight", value: "20kg" },
@@ -33,8 +33,8 @@ export default function ServiceDetails() {
           { id: 3, user: "Sarah Williams", rating: 5, comment: "Life saver! Needed documents sent urgently.", date: "2 weeks ago" }
       ],
       relatedServices: [
-           { id: "standard-delivery", title: "Standard Delivery", price: "From $9.99" },
-           { id: "international-shipping", title: "International Shipping", price: "From $29.99" }
+           { id: "standard-delivery", title: "Standard Delivery", price: "From ৳110" },
+           { id: "international-shipping", title: "International Shipping", price: "From ৳1,500" }
       ]
   };
 
@@ -162,7 +162,7 @@ export default function ServiceDetails() {
                          <div>
                              <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-1">Secure & Insured</h4>
                              <p className="text-sm text-blue-700 dark:text-blue-300">
-                                 Every package is insured up to $500 against loss or damage.
+                                 Every package is insured up to ৳50,000 against loss or damage.
                              </p>
                          </div>
                     </CardContent>

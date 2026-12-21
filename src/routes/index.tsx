@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import { lazy, Suspense } from "react";
 import ErrorBoundary from "@/components/layout/error/ErrorBoundary";
 import ProtectedRoute from "@/routes/middlewares/ProtectedRoute";
@@ -28,8 +28,14 @@ const ForgotPassword = lazy(
 const ResetPassword = lazy(
   () => import("@/pages/public/authentication/ResetPassword")
 );
-const SenderDashboard = lazy(
-  () => import("@/pages/sender/dashboard/SenderDashboard")
+const CustomerDashboard = lazy(
+  () => import("@/pages/customer/dashboard/CustomerDashboard")
+);
+const AddressBook = lazy(
+  () => import("@/pages/customer/dashboard/AddressBook")
+);
+const SuperAdminOversight = lazy(
+  () => import("@/pages/admin/dashboard/SuperAdminOversight")
 );
 const SenderParcels = lazy(
   () => import("@/pages/sender/dashboard/SenderParcels")
@@ -39,9 +45,6 @@ const BookParcel = lazy(
 );
 const ParcelStatus = lazy(
   () => import("@/pages/sender/dashboard/ParcelStatus")
-);
-const ReceiverDashboard = lazy(
-  () => import("@/pages/receiver/dashboard/ReceiverDashboard")
 );
 const IncomingParcels = lazy(
   () => import("@/pages/receiver/dashboard/IncomingParcels")
@@ -137,44 +140,65 @@ export const router = createBrowserRouter([
     errorElement: <ErrorBoundary />,
   },
 
-  // 🔹 Sender Dashboard
+  // 🔹 Unified Customer Dashboard
   {
-    path: "/sender/dashboard",
+    path: "/customer/dashboard",
     element: (
-      <ProtectedRoute children={<DashboardLayout />} requiredRole='sender' />
+      <ProtectedRoute children={<DashboardLayout />} requiredRole="customer" />
     ),
     errorElement: <ErrorBoundary />,
     children: [
-      { index: true, element: withDashboardSuspense(SenderDashboard) },
-      { path: "dashboard", element: withDashboardSuspense(SenderDashboard) },
+      { index: true, element: withDashboardSuspense(CustomerDashboard) },
+      { path: "dashboard", element: withDashboardSuspense(CustomerDashboard) },
       { path: "profile", element: withDashboardSuspense(Profile) },
       { path: "parcels", element: withDashboardSuspense(SenderParcels) },
       { path: "book-parcel", element: withDashboardSuspense(BookParcel) },
       { path: "parcels/status/:id", element: withDashboardSuspense(ParcelStatus) },
+      { path: "incoming-parcels", element: withDashboardSuspense(IncomingParcels) },
+      { path: "delivery-history", element: withDashboardSuspense(DeliveryHistory) },
+      { path: "addresses", element: withDashboardSuspense(AddressBook) },
     ],
   },
 
-  // 🔹 Receiver Dashboard
+  // 🔹 Backward-compatible Sender Redirects
   {
-    path: "/receiver/dashboard",
+    path: "/sender/dashboard",
     element: (
-      <ProtectedRoute children={<DashboardLayout />} requiredRole='receiver' />
+      <ProtectedRoute children={<DashboardLayout />} requiredRole="customer" />
     ),
     errorElement: <ErrorBoundary />,
     children: [
-      { index: true, element: withDashboardSuspense(ReceiverDashboard) },
-      { path: "dashboard", element: withDashboardSuspense(ReceiverDashboard) },
-      { path: "profile", element: withDashboardSuspense(Profile) },
-      { path: "incoming-parcels", element: withDashboardSuspense(IncomingParcels) },
-      { path: "delivery-history", element: withDashboardSuspense(DeliveryHistory) },
+      { index: true, element: <Navigate to="/customer/dashboard" replace /> },
+      { path: "dashboard", element: <Navigate to="/customer/dashboard" replace /> },
+      { path: "profile", element: <Navigate to="/customer/dashboard/profile" replace /> },
+      { path: "parcels", element: <Navigate to="/customer/dashboard/parcels" replace /> },
+      { path: "book-parcel", element: <Navigate to="/customer/dashboard/book-parcel" replace /> },
+      { path: "*", element: <Navigate to="/customer/dashboard/parcels" replace /> },
+    ],
+  },
+
+  // 🔹 Backward-compatible Receiver Redirects
+  {
+    path: "/receiver/dashboard",
+    element: (
+      <ProtectedRoute children={<DashboardLayout />} requiredRole="customer" />
+    ),
+    errorElement: <ErrorBoundary />,
+    children: [
+      { index: true, element: <Navigate to="/customer/dashboard" replace /> },
+      { path: "dashboard", element: <Navigate to="/customer/dashboard" replace /> },
+      { path: "profile", element: <Navigate to="/customer/dashboard/profile" replace /> },
+      { path: "incoming-parcels", element: <Navigate to="/customer/dashboard/incoming-parcels" replace /> },
+      { path: "delivery-history", element: <Navigate to="/customer/dashboard/delivery-history" replace /> },
+      { path: "*", element: <Navigate to="/customer/dashboard/incoming-parcels" replace /> },
     ],
   },
   
-  // 🔹 Delivery Man Dashboard
+  // 🔹 Delivery Personnel Dashboard
   {
-    path: "/delivery-men/dashboard",
+    path: "/delivery-personnel/dashboard",
     element: (
-      <ProtectedRoute children={<DashboardLayout />} requiredRole='delivery_men' />
+      <ProtectedRoute children={<DashboardLayout />} requiredRole='delivery_personnel' />
     ),
     errorElement: <ErrorBoundary />,
     children: [
@@ -203,6 +227,15 @@ export const router = createBrowserRouter([
       { path: "parcel/details/:id", element: withDashboardSuspense(ViewParcelDetails) },
       { path: "reports", element: withDashboardSuspense(AdminReports) },
       { path: "settings", element: withDashboardSuspense(AdminSettings) },
+      {
+        path: "oversight",
+        element: (
+          <ProtectedRoute
+            children={withDashboardSuspense(SuperAdminOversight)}
+            requiredRole="super_admin"
+          />
+        ),
+      },
     ],
   },
 

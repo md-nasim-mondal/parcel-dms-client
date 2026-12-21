@@ -45,12 +45,19 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 // ========= TypeScript Interfaces for API Data =========
+interface TopReceiver {
+  _id: string | null;
+  receiverName?: string;
+  receiverEmail?: string;
+  count: number;
+}
+
+// ========= Reusable Components with Proper Types =========
 interface CountById {
   _id: string;
   count: number;
 }
 
-// ========= Reusable Components with Proper Types =========
 const StatCard: FC<{
   title: string;
   value: string | number;
@@ -310,22 +317,36 @@ const SenderDashboard: FC = () => {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Receiver ID</TableHead>
+                <TableHead>Receiver</TableHead>
                 <TableHead className='text-right'>Parcels Sent</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {/* ✅ FIX: Added type for the 'receiver' parameter */}
-              {stats?.parcelsPerReceiver?.map((receiver: CountById) => (
-                <TableRow key={receiver._id}>
-                  <TableCell className='font-mono text-xs'>
-                    {receiver._id}
-                  </TableCell>
-                  <TableCell className='text-right font-semibold'>
-                    {receiver.count}
+              {stats?.parcelsPerReceiver?.length ? (
+                stats.parcelsPerReceiver.map((receiver: TopReceiver, idx: number) => (
+                  <TableRow key={receiver._id || receiver.receiverEmail || idx}>
+                    <TableCell>
+                      <p className='font-medium'>
+                        {receiver.receiverName || "Guest Receiver"}
+                      </p>
+                      {receiver.receiverEmail && (
+                        <p className='text-xs text-muted-foreground'>
+                          {receiver.receiverEmail}
+                        </p>
+                      )}
+                    </TableCell>
+                    <TableCell className='text-right font-semibold'>
+                      {receiver.count}
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={2} className='text-center text-muted-foreground'>
+                    No shipments yet.
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </CardContent>

@@ -10,8 +10,9 @@ import {
   Lock,
   ArrowRight,
   Loader2,
-  UserCheck,
 } from "lucide-react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
 import { useLoginMutation } from "@/redux/features/auth/auth.api";
 import { setUser } from "@/redux/features/auth/auth.slice";
@@ -31,6 +32,11 @@ import { Input } from "@/components/ui/input";
 import { getRoleBasedPathPrefix } from "@/hooks/useSidebarLinks";
 // import { config } from "@/config";
 
+const loginSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
 export function LoginForm() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -41,6 +47,7 @@ export function LoginForm() {
   const from = location.state?.from?.pathname || null;
 
   const form = useForm({
+    resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
 
@@ -53,8 +60,12 @@ export function LoginForm() {
         toast.success("Logged in successfully!");
         if (res.data?.user) dispatch(setUser(res.data.user));
         const userRole = res.data?.user?.role;
+        const targetFrom =
+          from && from !== "/" && from !== "/login" && from !== "/register"
+            ? from
+            : null;
         const redirectPath =
-          from || `${getRoleBasedPathPrefix(userRole)}/dashboard`;
+          targetFrom || `${getRoleBasedPathPrefix(userRole)}/dashboard`;
         navigate(redirectPath, { replace: true });
       }
     } catch (err: any) {
@@ -115,6 +126,7 @@ export function LoginForm() {
                       />
                       <button
                         type='button'
+                        aria-label={showPassword ? "Hide password" : "Show password"}
                         onClick={() => setShowPassword(!showPassword)}
                         className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400'>
                         {showPassword ? (
@@ -194,48 +206,22 @@ export function LoginForm() {
           </Button>
         </div> */}
 
-        {/* Demo Credentials Auto-Fill Buttons */}
-        {/* Demo Credentials Auto-Fill Buttons */}
-        <div className='mt-6 grid grid-cols-3 gap-3'>
-           <Button
-            type="button"
-            variant="outline"
-            className="w-full text-[10px] px-1 h-auto py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800"
-            onClick={() => {
-               form.setValue("email", "bedonad434@ekuali.com");
-               form.setValue("password", "12345@Mn");
-               toast.info("Admin credentials filled");
-            }}
-           >
-            <UserCheck className="w-3 h-3 mr-1" />
-            Admin
-           </Button>
-           <Button
-             type="button"
-             variant="outline"
-             className="w-full text-[10px] px-1 h-auto py-2 bg-green-50 text-green-700 hover:bg-green-100 border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800"
-             onClick={() => {
-                form.setValue("email", "vilicab354@poesd.com");
-                form.setValue("password", "12345@Mn");
-                toast.info("User details filled");
-             }}
-           >
-             <UserCheck className="w-3 h-3 mr-1" />
-             Sender
-           </Button>
-           <Button
-             type="button"
-             variant="outline"
-             className="w-full text-[10px] px-1 h-auto py-2 bg-purple-50 text-purple-700 hover:bg-purple-100 border-purple-200 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-800"
-             onClick={() => {
-                form.setValue("email", "ciweto1555@ekuali.com");
-                form.setValue("password", "12345@Mn");
-                toast.info("Receiver details filled");
-             }}
-           >
-             <UserCheck className="w-3 h-3 mr-1" />
-             Receiver
-           </Button>
+        <div className='mt-6 text-center text-sm text-gray-600 dark:text-gray-400 space-y-2'>
+          <p>
+            Don&apos;t have an account?{" "}
+            <Link
+              to='/register'
+              className='font-medium text-blue-600 dark:text-blue-400 hover:underline'>
+              Create an account
+            </Link>
+          </p>
+          <p>
+            <Link
+              to='/'
+              className='text-xs text-muted-foreground hover:underline'>
+              Back to Home
+            </Link>
+          </p>
         </div>
       </CardContent>
     </Card>

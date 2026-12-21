@@ -32,6 +32,7 @@ import {
 import { useEffect, useId, useState } from "react";
 
 import DeleteConfirmation from "@/components/DeleteConformation";
+import { ParcelChatDrawer } from "@/components/shared/ParcelChatDrawer";
 import Error from "@/components/Error";
 import Information from "@/components/Information";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -753,6 +754,7 @@ export default function ReceiverIncomingParcelTable() {
 }
 
 function RowActions({ row }: { row: Row<IParcel> }) {
+  const [openChat, setOpenChat] = useState(false);
   const [
     confirmParcelDelivery,
     { isLoading: isConfirming, isError: isConfirmError, error: confirmError },
@@ -811,7 +813,16 @@ function RowActions({ row }: { row: Row<IParcel> }) {
             confirmText='Yes, confirm'
           />
         </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setOpenChat(true)}>
+          <span>Message Courier</span>
+        </DropdownMenuItem>
       </DropdownMenuContent>
+      <ParcelChatDrawer
+        parcelId={row.original?._id}
+        trackingId={row.original?.trackingId}
+        open={openChat}
+        onOpenChange={setOpenChat}
+      />
     </DropdownMenu>
   );
 }
